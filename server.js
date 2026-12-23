@@ -23,7 +23,10 @@ app.post('/api/chat',async(req,res)=>{
     if(!response.ok)return res.status(response.status).json({error:data.error?.message||'Falha na API'});
     const reply=(data.output||[]).flatMap(x=>x.content||[]).filter(x=>x.type==='output_text').map(x=>x.text).join('\\n')||'Não recebi uma resposta em texto.';
     res.json({reply});
-  }catch(e){res.status(500).json({error:'Erro interno ao consultar a IA.'})}
+  }catch(e){
+  console.error('ERRO OPENAI:', e);
+  res.status(500).json({error:e.message || 'Erro interno ao consultar a IA.'});
+  }
 });
 const port=process.env.PORT||3000;
 app.listen(port,()=>console.log(`ULTRON Mobile ativo em http://localhost:${port}`));
