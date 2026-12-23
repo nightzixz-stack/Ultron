@@ -1,0 +1,29 @@
+// ULTRON Mobile backend. Keep OPENAI_API_KEY on the server, never in the app.
+const express=require('express');
+const path=require('path');
+const app=express();
+app.use(express.json({limit:'1mb'}));
+app.use(express.static(__dirname));
+app.get('/api/health',(req,res)=>res.json({configured:!!process.env.OPENAI_API_KEY}));
+app.post('/api/chat',async(req,res)=>{
+  try{
+    if(!process.env.OPENAI_API_KEY)return res.status(503).json({error:'OPENAI_API_KEY não configurada no servidor.'});
+    const message=String(req.body.message||'').slice(0,6000);
+    if(!message.trim())return res.status(400).json({error:'Mensagem vazia.'});
+    const response=await fetch('https://api.openai.com/v1/responses',{
+      method:'POST',
+      headers:{'Authorization':`Bearer ${process.env.OPENAI_API_KEY}`,'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:process.env.OPENAI_MODEL||'gpt-4.1-mini',
+        instructions:'Você é ULTRON, um assistente de IA em português do Brasil. Fale de modo objetivo, inteligente, calmo e ligeiramente robótico, sem ameaças. Ajude com tarefas legítimas e respeite a segurança do usuário.',
+        input:message
+      })
+    });
+    const data=await response.json();
+    if(!response.ok)return res.status(response.status).json({error:data.error?.message||'Falha na API'});
+    const reply=(data.output||[]).flatMap(x=>x.content||[]).filter(x=>x.type==='output_text').map(x=>x.text).join('\\n')||'Não recebi uma resposta em texto.';
+    res.json({reply});
+  }catch(e){res.status(500).json({error:'Erro interno ao consultar a IA.'})}
+});
+const port=process.env.PORT||3000;
+app.listen(port,()=>console.log(`ULTRON Mobile ativo em http://localhost:${port}`));

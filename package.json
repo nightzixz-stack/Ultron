@@ -1,0 +1,1 @@
+{"name":"ultron-mobile","version":"1.0.0","private":true,"description":"ULTRON Mobile AI PWA","scripts":{"start":"node server.js"},"dependencies":{"express":"^4.21.2"}}

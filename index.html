@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090a0d">
+<meta name="description" content="ULTRON Mobile AI assistant">
+<link rel="manifest" href="/manifest.json">
+<title>ULTRON MOBILE</title>
+<style>
+:root{--red:#e32636;--red2:#ff4552;--bg:#090a0d;--panel:#121419;--line:#382027;--muted:#9297a2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 8%,#241116 0,#090a0d 46%);color:#f3f4f6;font-family:Inter,system-ui,Arial,sans-serif;min-height:100dvh}
+.app{max-width:680px;margin:auto;min-height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
+header{height:68px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #28171c}
+.brand{display:flex;align-items:center;gap:11px}.brandmark{width:38px;height:38px;border:1px solid #a82b38;border-radius:11px;display:grid;place-items:center;color:var(--red2);background:linear-gradient(145deg,#351018,#130d11);font-size:20px}
+h1{font-size:17px;letter-spacing:3px;margin:0;font-weight:800}.sub{font-size:9px;letter-spacing:2px;color:#d94a56;margin-top:3px}
+.status{font-size:10px;color:#ff6872;border:1px solid #5b252d;border-radius:20px;padding:7px 10px;letter-spacing:1px}
+main{flex:1;display:flex;flex-direction:column}
+.core-area{height:245px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px}
+.core{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#50131c 0,#210c12 48%,#100d11 70%);border:1px solid #a52c3a;box-shadow:0 0 24px #a91d2d44,inset 0 0 24px #e3263622}
+.core:before,.core:after{content:"";position:absolute;border-radius:50%;inset:-10px;border:1px solid #8c2633;animation:spin 12s linear infinite}
+.core:after{inset:-19px;border-color:#54202a;border-style:dashed;animation-direction:reverse;animation-duration:24s}
+.face{width:83px;height:94px;clip-path:polygon(22% 0,78% 0,100% 28%,88% 82%,50% 100%,12% 82%,0 28%);background:linear-gradient(145deg,#d5d8dc,#59616b 45%,#222831 75%,#9da2a8);position:relative;filter:drop-shadow(0 0 9px #ff263a66)}
+.eye{position:absolute;top:35px;width:22px;height:7px;background:#ff283c;box-shadow:0 0 12px 4px #ff263a;transform:skewY(-12deg)}.eye.left{left:13px}.eye.right{right:13px}
+.nose{position:absolute;left:39px;top:43px;width:6px;height:24px;background:#30343a}.jaw{position:absolute;bottom:8px;left:25px;width:33px;height:12px;border-bottom:4px solid #252a30;border-left:3px solid #252a30;border-right:3px solid #252a30}
+@keyframes spin{to{transform:rotate(360deg)}}.core.listening{animation:pulse 1s infinite alternate}@keyframes pulse{to{box-shadow:0 0 45px #ff263a99,inset 0 0 35px #ff263a55}}
+.core-label{font-size:11px;letter-spacing:3px;color:#ff5965}.core-state{font-size:10px;color:var(--muted)}
+.tabs{display:flex;gap:8px;margin:0 0 12px}.tab{flex:1;background:#15171c;border:1px solid #282b32;color:#aeb2bc;border-radius:10px;padding:11px 6px;font-size:10px;letter-spacing:1px}.tab.active{background:#35131a;border-color:#a83240;color:#fff}
+.chat{background:#111318;border:1px solid #282a31;border-radius:14px;padding:13px;min-height:130px;max-height:34dvh;overflow:auto;display:flex;flex-direction:column;gap:13px}
+.msg .who{font-size:9px;letter-spacing:1.5px;color:#ff5b67;margin-bottom:5px}.msg.user .who{color:#aeb5c1}.msg p{font-size:14px;line-height:1.5;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.composer{display:flex;gap:8px;margin:12px 0 9px}.composer input{min-width:0;flex:1;background:#17191f;border:1px solid #343740;border-radius:11px;padding:14px;color:white;font-size:14px;outline:none}.composer input:focus{border-color:#a83240}
+button{cursor:pointer}.send,.mic{border:1px solid #a83240;background:linear-gradient(145deg,#a91e2d,#55131c);color:white;border-radius:11px;padding:0 16px;font-size:17px}.mic{background:#1b171c;border-color:#513039}.mic.on{background:#9f1e2b}
+.footer{font-size:9px;text-align:center;color:#626873;letter-spacing:1.5px;padding:12px 0 17px}
+.panel{display:none;background:#111318;border:1px solid #282a31;border-radius:14px;padding:14px;margin-top:10px}.panel.show{display:block}.panel h3{font-size:12px;letter-spacing:1.5px;color:#ff5b67}.panel p{font-size:12px;color:#b2b6bf;line-height:1.5}.panel input{width:100%;padding:11px;background:#090a0d;color:white;border:1px solid #39313a;border-radius:8px}
+.smallbtn{margin-top:9px;background:#32131a;border:1px solid #74303a;color:white;border-radius:8px;padding:10px}
+@media(min-width:600px){.app{padding-left:24px;padding-right:24px}.core-area{height:275px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="brandmark">◈</div><div><h1>ULTRON</h1><div class="sub">MOBILE INTELLIGENCE</div></div></div><div class="status" id="status">● ONLINE UI</div></header>
+<main>
+<section class="core-area"><div class="core" id="core"><div class="face"><i class="eye left"></i><i class="eye right"></i><i class="nose"></i><i class="jaw"></i></div></div><div class="core-label">ULTRON CORE</div><div class="core-state" id="coreState">AGUARDANDO COMANDO</div></section>
+<nav class="tabs"><button class="tab active" data-tab="chat">◫ &nbsp; CHAT</button><button class="tab" data-tab="voice">◉ &nbsp; VOZ</button><button class="tab" data-tab="system">⚙ &nbsp; SISTEMA</button></nav>
+<section id="chatView">
+<div class="chat" id="chat"><div class="msg"><div class="who">ULTRON</div><p>Sistemas inicializados. Aguardando suas instruções.</p></div></div>
+<div class="composer"><input id="prompt" placeholder="Dê uma instrução..." autocomplete="off"><button class="mic" id="mic" title="Falar">🎙</button><button class="send" id="send" title="Enviar">➤</button></div>
+</section>
+<section class="panel" id="voiceView"><h3>INTERFACE DE VOZ</h3><p>Use o microfone para falar com o Ultron. A disponibilidade do reconhecimento de voz depende do navegador e das permissões do Android.</p><button class="smallbtn" id="voiceStart">INICIAR MICROFONE</button></section>
+<section class="panel" id="systemView"><h3>CONFIGURAÇÃO DO SISTEMA</h3><p>O cérebro de IA é conectado por um servidor seguro. Não coloque sua chave secreta da API diretamente neste aplicativo.</p><p>Estado da conexão: <b id="apiState">verificando...</b></p><p>Modelo configurado no servidor: <b>gpt-4.1-mini</b> (pode ser alterado no servidor).</p></section>
+</main>
+<div class="footer">ULTRON MOBILE • PROTÓTIPO ANDROID</div>
+</div>
+<script>
+const $=s=>document.querySelector(s), chat=$('#chat'), input=$('#prompt'), core=$('#core'), state=$('#coreState');
+function add(role,text){const d=document.createElement('div');d.className='msg '+(role==='Você'?'user':'');const w=document.createElement('div');w.className='who';w.textContent=role.toUpperCase();const p=document.createElement('p');p.textContent=text;d.append(w,p);chat.append(d);chat.scrollTop=chat.scrollHeight}
+function speak(t){if(!('speechSynthesis'in window))return; speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';u.rate=.94;u.pitch=.72;speechSynthesis.speak(u)}
+async function send(){const t=input.value.trim();if(!t)return;input.value='';add('Você',t);state.textContent='PROCESSANDO';core.classList.add('listening');$('#status').textContent='● PROCESSANDO';try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:t})});if(!r.ok)throw new Error((await r.json()).error||'Servidor indisponível');const data=await r.json();add('Ultron',data.reply);state.textContent='AGUARDANDO COMANDO';speak(data.reply)}catch(e){add('Ultron','Não consegui conectar ao meu núcleo de IA. Verifique se o servidor está ativo e configurado.');state.textContent='NÚCLEO DESCONECTADO'}finally{core.classList.remove('listening');$('#status').textContent='● ONLINE UI'}}
+$('#send').onclick=send;input.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+function listen(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){add('Ultron','Reconhecimento de voz não disponível neste navegador. Tente o Chrome no Android.');return}const rec=new SR();rec.lang='pt-BR';rec.interimResults=false;rec.onstart=()=>{core.classList.add('listening');state.textContent='ESCUTANDO'};rec.onresult=e=>{input.value=e.results[0][0].transcript;send()};rec.onerror=()=>{state.textContent='VOZ INDISPONÍVEL';core.classList.remove('listening')};rec.onend=()=>core.classList.remove('listening');rec.start()}
+$('#mic').onclick=listen;$('#voiceStart').onclick=listen;
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));$('#chatView').style.display=b.dataset.tab==='chat'?'block':'none';$('#voiceView').classList.toggle('show',b.dataset.tab==='voice');$('#systemView').classList.toggle('show',b.dataset.tab==='system')});
+fetch('/api/health').then(r=>r.json()).then(d=>{$('#apiState').textContent=d.configured?'conectado':'aguardando configuração';$('#status').textContent=d.configured?'● AI READY':'● UI READY'}).catch(()=>{$('#apiState').textContent='servidor não conectado';$('#status').textContent='● OFFLINE'});
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+</script>
+</body></html>
